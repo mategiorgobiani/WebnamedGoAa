@@ -14,3 +14,17 @@ body{
     color: white;
 }
 
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+}
+
+.user-info button {
+    padding: 8px 15px;
+    background: #171717;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

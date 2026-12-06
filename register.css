@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+body{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: rgb(45, 48, 45);
+    
+}
+
+.homer{
+    border: 130px solid;
+    border-color: rgb(0, 255, 145);
+    max-width: 950px;
+    padding: 50px;
+    max-height: 400px;
+    background-color: rgb(99, 101, 101);
+    color: white;
+
+}
