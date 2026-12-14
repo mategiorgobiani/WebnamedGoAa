@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOA Academy | Mentor Reviews</title>
+    <link rel="stylesheet" href="aog.css">
+    <link rel="stylesheet" href="mentor-reviews.css">
+</head>
+<body>
+
+<header class="bar">
+    <div class="logo">
+        <h1><a href="index.html">G</a>OA <span>ACADEMY</span></h1>
+    </div>
+
+    <div class="everything">
+        <a href="index.html">HOME</a>
+    </div>
+
+    <div class="pic">
+        <a href="goas.html">ABOUT GOA</a>
+    </div>
+
+    <div class="login">
+        <a href="login.html">LOGIN</a>
+    </div>
+
+    <div class="user-info" id="userInfo"></div>
+</header>
+
+<section class="reviews-hero">
+    <h1>MENTOR REVIEWS</h1>
+    <p>რას ფიქრობენ GOA-ს მოსწავლეები თავიანთ მენტორებზე?</p>
+    <span>GREEN IS THE WAY 💚</span>
+</section>
+
+<section class="reviews-section">
+
+    <div class="review-form-card">
+        <h2>შეაფასე შენი მენტორი</h2>
+        <p>გაგვიზიარე შენი გამოცდილება.</p>
+
+        <form id="reviewForm">
+
+            <label for="studentName">შენი სახელი</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="შეიყვანე სახელი"
+                maxlength="40"
+                required
+            >
+
+            <label for="mentorName">მენტორი</label>
+            <input
+                type="text"
+                id="mentorName"
+                placeholder="მენტორის სახელი"
+                maxlength="60"
+                required
+            >
+
+            <label for="rating">შეფასება</label>
+            <select id="rating" required>
+                <option value="">აირჩიე შეფასება</option>
+                <option value="5">★★★★★ - შესანიშნავი</option>
+                <option value="4">★★★★ - ძალიან კარგი</option>
+                <option value="3">★★★ - კარგი</option>
+                <option value="2">★★ - საშუალო</option>
+                <option value="1">★ - ცუდი</option>
+            </select>
+
+            <label for="reviewText">შენი აზრი</label>
+            <textarea
+                id="reviewText"
+                placeholder="დაწერე რას ფიქრობ მენტორზე..."
+                maxlength="500"
+                required
+            ></textarea>
+
+            <button type="submit">შეფასების გამოქვეყნება</button>
+
+            <p id="reviewMessage"></p>
+        </form>
+    </div>
+
+    <div class="reviews-list">
+        <h2>მოსწავლეების შეფასებები</h2>
+        <div id="reviewsContainer"></div>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 GOA Academy | All Rights Reserved</p>
+</footer>
+
+<script src="sza.js"></script>
+<script src="mentor-reviews.js"></script>
+
+</body>
+</html>
