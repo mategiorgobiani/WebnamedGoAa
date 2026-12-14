@@ -1,25 +1,39 @@
 
+const SUPABASE_URL = "https://swgrybzwzpsinwhbllrt.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_ysyzunM0sk5RIaNIDByEVA__VCqwIEg";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 const reviewForm = document.getElementById("reviewForm");
 const reviewsContainer = document.getElementById("reviewsContainer");
 const reviewMessage = document.getElementById("reviewMessage");
 
-function getReviews() {
-    return JSON.parse(localStorage.getItem("goaReviews")) || [];
-}
+async function displayReviews() {
+    reviewsContainer.textContent = "შეფასებები იტვირთება...";
 
-function displayReviews() {
-    const reviews = getReviews();
+    const { data, error } = await supabaseClient
+        .from("mentor_reviews")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    reviewsContainer.replaceChildren();
-
-    if (reviews.length === 0) {
-        const empty = document.createElement("p");
-        empty.textContent = "ჯერ შეფასებები არ არის. იყავი პირველი!";
-        reviewsContainer.appendChild(empty);
+    if (error) {
+        console.error(error);
+        reviewsContainer.textContent = "შეფასებების ჩატვირთვა ვერ მოხერხდა.";
         return;
     }
 
-    reviews.slice().reverse().forEach(review => {
+    reviewsContainer.replaceChildren();
+
+    if (!data || data.length === 0) {
+        reviewsContainer.textContent = "ჯერ შეფასებები არ არის. იყავი პირველი!";
+        return;
+    }
+
+    data.forEach(review => {
         const card = document.createElement("div");
         card.className = "review-item";
 
@@ -31,7 +45,8 @@ function displayReviews() {
 
         const stars = document.createElement("div");
         stars.className = "stars";
-        stars.textContent = "★".repeat(review.rating) +
+        stars.textContent =
+            "★".repeat(review.rating) +
             "☆".repeat(5 - review.rating);
 
         const comment = document.createElement("p");
@@ -39,14 +54,16 @@ function displayReviews() {
 
         const date = document.createElement("div");
         date.className = "review-date";
-        date.textContent = review.date;
+
+        date.textContent = new Date(review.created_at)
+            .toLocaleDateString("ka-GE");
 
         card.append(mentor, author, stars, comment, date);
         reviewsContainer.appendChild(card);
     });
 }
 
-reviewForm.addEventListener("submit", function(event) {
+reviewForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const student = document.getElementById("studentName").value.trim();
@@ -54,28 +71,51 @@ reviewForm.addEventListener("submit", function(event) {
     const rating = Number(document.getElementById("rating").value);
     const comment = document.getElementById("reviewText").value.trim();
 
-    if (!student || !mentor || !comment || rating < 1 || rating > 5) {
+    if (
+        !student ||
+        !mentor ||
+        !comment ||
+        student.length > 40 ||
+        mentor.length > 60 ||
+        comment.length > 500 ||
+        !Number.isInteger(rating) ||
+        rating < 1 ||
+        rating > 5
+    ) {
         reviewMessage.textContent = "გთხოვ, ყველა ველი სწორად შეავსე!";
         return;
     }
 
-    const reviews = getReviews();
+    const submitButton = reviewForm.querySelector('button[type="submit"]');
 
-    reviews.push({
-        student,
-        mentor,
-        rating,
-        comment,
-        date: new Date().toLocaleDateString("ka-GE")
-    });
+    submitButton.disabled = true;
+    reviewMessage.textContent = "შეფასება იგზავნება...";
 
-    localStorage.setItem("goaReviews", JSON.stringify(reviews));
+    const { error } = await supabaseClient
+        .from("mentor_reviews")
+        .insert([
+            {
+                student,
+                mentor,
+                rating,
+                comment
+            }
+        ]);
+
+    submitButton.disabled = false;
+
+    if (error) {
+        console.error(error);
+        reviewMessage.textContent =
+            "შეცდომა! შეფასება ვერ გამოქვეყნდა.";
+        return;
+    }
 
     reviewForm.reset();
 
-    reviewMessage.textContent = "შეფასება წარმატებით დაემატა! 💚";
+    reviewMessage.textContent = "შეფასება წარმატებით გამოქვეყნდა! 💚";
 
-    displayReviews();
+    await displayReviews();
 });
 
 displayReviews();
